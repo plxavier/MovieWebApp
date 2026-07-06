@@ -17,9 +17,11 @@ try:
 except Exception as error:
     print(f"Error loading .env file: {error}")
 
+
 #database configuration
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
+
 
 try:
     if not os.path.exists(DATA_DIR):
@@ -29,10 +31,12 @@ except Exception as error:
     print(f"Error creating data directory: {error}")
     sys.exit(1)
 
+
 DB_PATH = os.path.join(DATA_DIR, 'movies.db')
 DB_URI = f'sqlite:///{DB_PATH}'
 
 print(f"Database path: {DB_PATH}")
+
 
 #logging
 try:
@@ -45,6 +49,7 @@ try:
 except Exception as error:
     print(f"Error configuring logging: {error}")
     sys.exit(1)
+
 
 #app_creation
 try:
@@ -79,6 +84,7 @@ except Exception as error:
     print(f"Error creating Flask application: {error}")
     sys.exit(1)
 
+
 #database_initialization
 def create_admin_user():
     """Create admin user if it doesn't exist."""
@@ -99,6 +105,7 @@ def create_admin_user():
     except Exception as error:
         print(f"Error creating admin: {error}")
 
+
 def init_db():
     """Create database tables and seed sample data if empty."""
     try:
@@ -111,6 +118,7 @@ def init_db():
     except Exception as error:
         logger.error(f"Error initializing database: {error}")
         print(f"Error initializing database: {error}")
+
 
 #auth_routes
 @app.route('/login', methods=['GET', 'POST'])
@@ -151,6 +159,7 @@ def login():
         logger.error(f"Error in login: {error}")
         flash(f'Login error: {error}', 'error')
         return render_template('login.html')
+
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -209,6 +218,7 @@ def signup():
         flash(f'Signup error: {error}', 'error')
         return render_template('signup.html')
 
+
 @app.route('/logout')
 @login_required
 def logout():
@@ -240,6 +250,7 @@ def index():
         logger.error(f"Error in index: {error}")
         return render_template('index.html', error=str(error), user=None)
 
+
 @app.route('/my-movies')
 @login_required
 def my_movies():
@@ -251,6 +262,7 @@ def my_movies():
         logger.error(f"Error in my_movies: {error}")
         flash(f'Error loading movies: {error}', 'error')
         return render_template('my_movies.html', movies=[])
+
 
 @app.route('/users')
 @login_required
@@ -266,6 +278,7 @@ def users():
         logger.error(f"Error in users: {error}")
         flash(f"Error loading users: {error}", 'error')
         return render_template('users.html', users=[])
+
 
 @app.route('/users/add', methods=['GET', 'POST'])
 @login_required
@@ -317,6 +330,7 @@ def add_user():
         flash(f'Error loading page: {error}', 'error')
         return redirect(url_for('users'))
 
+
 @app.route('/users/<int:user_id>')
 @login_required
 def user_movies(user_id):
@@ -329,6 +343,7 @@ def user_movies(user_id):
         logger.error(f"Error in user_movies: {error}")
         flash(f'Error loading user: {error}', 'error')
         return redirect(url_for('users'))
+
 
 @app.route('/users/<int:user_id>/add-movie', methods=['GET', 'POST'])
 @login_required
@@ -389,6 +404,7 @@ def add_movie(user_id):
         flash(f'Error loading page: {error}', 'error')
         return redirect(url_for('users'))
 
+
 @app.route('/users/<int:user_id>/edit-movie/<int:movie_id>', methods=['GET', 'POST'])
 @login_required
 def edit_movie(user_id, movie_id):
@@ -426,6 +442,7 @@ def edit_movie(user_id, movie_id):
         logger.error(f"Error in edit_movie: {error}")
         flash(f'Error loading page: {error}', 'error')
         return redirect(url_for('users'))
+
 
 @app.route('/users/<int:user_id>/remove-movie/<int:movie_id>', methods=['POST'])
 @login_required
@@ -467,6 +484,7 @@ def api_search_movies():
         logger.error(f"Error in api_search_movies: {error}")
         return jsonify({'error': str(error)}), 500
 
+
 @app.route('/api/users')
 @login_required
 def api_users():
@@ -478,6 +496,7 @@ def api_users():
         logger.error(f"Error in api_users: {error}")
         return jsonify({'error': str(error)}), 500
 
+
 #error_handling
 @app.errorhandler(404)
 def not_found_error(error):
@@ -486,6 +505,7 @@ def not_found_error(error):
                            error_code=404,
                            error_message="Page not found"), 404
 
+
 @app.errorhandler(500)
 def internal_error(error):
     logger.error(f"500 error: {error}")
@@ -493,6 +513,7 @@ def internal_error(error):
     return render_template('error.html',
                            error_code=500,
                            error_message="Internal server error"), 500
+
 
 #main
 if __name__ == '__main__':

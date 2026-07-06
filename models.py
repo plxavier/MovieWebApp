@@ -22,8 +22,10 @@ class User(UserMixin, db.Model):
     def is_admin(self):
         return self.role == 'admin'
 
+
     def __repr__(self):
         return f'<User {self.username}>'
+
 
     def to_dict(self):
         try:
@@ -60,6 +62,7 @@ class Movie(db.Model):
 
     def __repr__(self):
         return f'<Movie {self.title}>'
+
 
     def to_dict(self):
         try:
