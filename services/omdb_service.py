@@ -22,7 +22,7 @@ def fetch_movie_details(title):
     """
     try:
         if not OMDB_API_KEY:
-            print("❌ API_KEY not found in .env file")
+            print("API_KEY not found in .env file")
             return None
 
         response = requests.get(OMDB_URL, params={
@@ -32,13 +32,13 @@ def fetch_movie_details(title):
         }, timeout=10)
 
         if response.status_code != 200:
-            print(f"❌ API request failed with status: {response.status_code}")
+            print(f"API request failed with status: {response.status_code}")
             return None
 
         data = response.json()
 
         if data.get('Response') == 'False':
-            print(f"❌ Movie not found: {data.get('Error')}")
+            print(f"Movie not found: {data.get('Error')}")
             return None
 
         return {
@@ -51,13 +51,13 @@ def fetch_movie_details(title):
         }
 
     except requests.exceptions.Timeout:
-        print(f"❌ Timeout while fetching movie: {title}")
+        print(f"Timeout while fetching movie: {title}")
         return None
     except requests.exceptions.ConnectionError:
-        print(f"❌ Connection error while fetching movie: {title}")
+        print(f"Connection error while fetching movie: {title}")
         return None
     except Exception as error:
-        print(f"❌ Error fetching movie details: {error}")
+        print(f"Error fetching movie details: {error}")
         return None
 
 
@@ -71,7 +71,7 @@ def search_movies(query):
     """
     try:
         if not OMDB_API_KEY:
-            print("❌ API_KEY not found in .env file")
+            print("API_KEY not found in .env file")
             return []
 
         response = requests.get(OMDB_URL, params={
@@ -81,17 +81,17 @@ def search_movies(query):
         }, timeout=10)
 
         if response.status_code != 200:
-            print(f"❌ API request failed with status: {response.status_code}")
+            print(f"API request failed with status: {response.status_code}")
             return []
 
         data = response.json()
 
         if data.get('Response') == 'False':
-            print(f"❌ No movies found: {data.get('Error')}")
+            print(f"No movies found: {data.get('Error')}")
             return []
 
         return data.get('Search', [])
 
     except Exception as error:
-        print(f"❌ Error searching movies: {error}")
+        print(f"Error searching movies: {error}")
         return []
