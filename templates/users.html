@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Users - Movie App{% endblock %}
+
+{% block content %}
+<h1>👤 All Users</h1>
+
+{% if current_user.is_admin() %}
+    <a href="{{ url_for('add_user') }}" class="btn btn-success">➕ Add New User</a>
+{% endif %}
+
+{% if users %}
+    <div class="user-list">
+        {% for user in users %}
+        <div class="user-card">
+            <h3>
+                <a href="{{ url_for('user_movies', user_id=user.id) }}">{{ user.username }}</a>
+                {% if user.is_admin() %}
+                    <span class="admin-badge">ADMIN</span>
+                {% endif %}
+            </h3>
+            <p>🎬 {{ user.movies|length }} movies</p>
+            <p>📧 {{ user.email }}</p>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No users found.</p>
+{% endif %}
+{% endblock %}

@@ -1,28 +1,37 @@
 from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
 from datetime import datetime
 
 db = SQLAlchemy()
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     __tablename__ = 'users'
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(200), nullable=False)
+    role = db.Column(db.String(20), default='user')  # 'admin' or 'user'
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     # Relationship with movies
     movies = db.relationship('Movie', backref='user', lazy=True, cascade='all, delete-orphan')
 
+    def is_admin(self):
+        return self.role == 'admin'
+
     def __repr__(self):
-        return f'<User {self.name}>'
+        return f'<User {self.username}>'
 
     def to_dict(self):
         try:
             return {
                 'id': self.id,
-                'name': self.name,
+                'username': self.username,
+                'email': self.email,
+                'role': self.role,
                 'movie_count': len(self.movies),
                 'created_at': self.created_at.isoformat() if self.created_at else None
             }
@@ -42,6 +51,7 @@ class Movie(db.Model):
     plot = db.Column(db.Text)
     rating = db.Column(db.Float)
     watched = db.Column(db.Boolean, default=False)
+    notes = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
@@ -62,8 +72,9 @@ class Movie(db.Model):
                 'plot': self.plot,
                 'rating': self.rating,
                 'watched': self.watched,
+                'notes': self.notes,
                 'user_id': self.user_id,
-                'user_name': self.user.name if self.user else None,
+                'user_name': self.user.username if self.user else None,
                 'created_at': self.created_at.isoformat() if self.created_at else None
             }
         except Exception as error:

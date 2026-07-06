@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}{{ user.name }}'s Movies{% endblock %}
+{% block title %}{{ user.username }}'s Movies{% endblock %}
 
 {% block content %}
-<h1>🎬 {{ user.name }}'s Movie Collection</h1>
+<h1>🎬 {{ user.username }}'s Movie Collection</h1>
 
 <a href="{{ url_for('add_movie', user_id=user.id) }}" class="btn btn-success">➕ Add Movie</a>
 <a href="{{ url_for('users') }}" class="btn btn-secondary">← Back to Users</a>
@@ -31,6 +31,6 @@
         {% endfor %}
     </div>
 {% else %}
-    <p>No movies in collection.</p>
+    <p>No movies in this collection.</p>
 {% endif %}
 {% endblock %}

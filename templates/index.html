@@ -5,29 +5,40 @@
 {% block content %}
 <h1>🎬 Welcome to MovieApp</h1>
 
-<div class="stats">
-    <div class="stat-card">
-        <div class="stat-number">{{ total_users }}</div>
-        <div>👤 Users</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-number">{{ total_movies }}</div>
-        <div>🎬 Movies</div>
-    </div>
-</div>
-
-<h2>📽️ Recently Added Movies</h2>
-{% if recent_movies %}
-    <div class="movie-list">
-        {% for movie in recent_movies %}
-        <div class="movie-card">
-            <h3>{{ movie.title }}</h3>
-            <p>🎬 by {{ movie.user.name }}</p>
-            <p>📅 {{ movie.year or 'Unknown year' }}</p>
+{% if current_user.is_authenticated %}
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_users }}</div>
+            <div>👤 Total Users</div>
         </div>
-        {% endfor %}
+        <div class="stat-card">
+            <div class="stat-number">{{ total_movies }}</div>
+            <div>🎬 Total Movies</div>
+        </div>
     </div>
+
+    <h2>📽️ Your Recent Movies</h2>
+    {% if recent_movies %}
+        <div class="movie-grid">
+            {% for movie in recent_movies %}
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="{{ movie.poster_url or 'https://via.placeholder.com/300x450/2c3e50/ffffff?text=No+Poster' }}" alt="{{ movie.title }}">
+                </div>
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>📅 {{ movie.year or 'Unknown' }}</p>
+                    <p>⭐ {{ movie.rating or 'Not rated' }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No movies in your collection. <a href="{{ url_for('add_movie', user_id=current_user.id) }}">Add your first movie!</a></p>
+    {% endif %}
 {% else %}
-    <p>No movies added yet.</p>
+    <div class="welcome-box">
+        <p>Welcome to MovieApp! Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('signup') }}">sign up</a> to start managing your movie collection.</p>
+    </div>
 {% endif %}
 {% endblock %}
