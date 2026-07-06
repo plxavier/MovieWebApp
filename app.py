@@ -9,6 +9,8 @@ import logging
 import os
 from dotenv import load_dotenv
 
+app = Flask(__name__)
+
 #load environment variables
 try:
     load_dotenv()
