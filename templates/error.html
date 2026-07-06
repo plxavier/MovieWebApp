@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Movie App{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <h1>{% if error_code == 404 %}404{% else %}500{% endif %}</h1>
+    <h2>{{ error_message }}</h2>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">🏠 Back to Home</a>
+</div>
+{% endblock %}

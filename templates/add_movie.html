@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Add Movie - Movie App{% endblock %}
+
+{% block content %}
+<h1>🎬 Add Movie for {{ user.name }}</h1>
+
+<div class="card">
+    <form method="POST">
+        <div class="form-group">
+            <label for="title">Movie Title *</label>
+            <input type="text" id="title" name="title" placeholder="Enter movie title" required>
+            <p><small>💡 Search for movie title to fetch details from OMDb</small></p>
+        </div>
+        <button type="submit" class="btn btn-success">🔍 Search & Add Movie</button>
+        <a href="{{ url_for('user_movies', user_id=user.id) }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

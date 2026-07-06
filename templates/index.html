@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Movie App{% endblock %}
+
+{% block content %}
+<h1>🎬 Welcome to MovieApp</h1>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_users }}</div>
+        <div>👤 Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_movies }}</div>
+        <div>🎬 Movies</div>
+    </div>
+</div>
+
+<h2>📽️ Recently Added Movies</h2>
+{% if recent_movies %}
+    <div class="movie-list">
+        {% for movie in recent_movies %}
+        <div class="movie-card">
+            <h3>{{ movie.title }}</h3>
+            <p>🎬 by {{ movie.user.name }}</p>
+            <p>📅 {{ movie.year or 'Unknown year' }}</p>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No movies added yet.</p>
+{% endif %}
+{% endblock %}
