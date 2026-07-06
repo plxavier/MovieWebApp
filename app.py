@@ -91,15 +91,21 @@ def create_admin_user():
     try:
         admin = User.query.filter_by(username='admin').first()
         if not admin:
+            admin_password = os.getenv('ADMIN_PASSWORD')
+            if not admin_password:
+                print("ADMIN_PASSWORD not set")
+                print("Please set ADMIN_PASSWORD in .env")
+                return
+
             admin = User(
                 username='admin',
                 email='admin@movieapp.com',
-                password_hash=generate_password_hash('admin123', method='pbkdf2:sha256'),
+                password_hash=generate_password_hash(admin_password, method='pbkdf2:sha256'),
                 role='admin'
             )
             db.session.add(admin)
             db.session.commit()
-            print("Admin user created: admin / admin123")
+            print("Admin user created successfully")
         else:
             print("Admin user already exists")
     except Exception as error:
