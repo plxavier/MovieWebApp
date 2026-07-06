@@ -1,4 +1,3 @@
-cat > README.md << 'EOF'
 # 🎬 MovieWebApp
 
 A Flask web app to manage your movie collection. Search movies via OMDb API, add them to your personal library, and keep track of what you've watched.
@@ -23,30 +22,26 @@ A Flask web app to manage your movie collection. Search movies via OMDb API, add
 ## Setup
 
 ### 1. Clone the repo
-git clone https://github.com/plxavier/MovieWebApp.git
-cd MovieWebApp
+- git clone https://github.com/plxavier/MovieWebApp.git
+- cd MovieWebApp
 
 ### 2. Create virtual environment
-python3 -m venv venv
-source venv/bin/activate
+- python3 -m venv venv
+- source venv/bin/activate
 
 ### 3. Install dependencies
 pip install -r requirements.txt
 
 ### 4. Create .env file
-API_KEY=your_omdb_api_key
-ADMIN_PASSWORD=your_password
+- API_KEY=your_omdb_api_key
+- ADMIN_PASSWORD=your_password
 
 ### 5. Run the app
 python app.py
 
 
-## Default Admin
-Username: admin
-
-
 ## For Demo
-
+- Visit
 [🎬 CineScope](https://paulxavier.pythonanywhere.com)
 
 ## Dependencies
